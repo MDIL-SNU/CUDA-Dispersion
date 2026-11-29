@@ -12,17 +12,37 @@ See the [install instructions](../README.md#install) and [LAMMPS guide](lammps/R
 ```python
 from ase.build import bulk
 
-from cuda_d4 import CudaD4
+from cuda_d4 import CudaD4, CudaD4Calculator
 
 atoms = bulk('Si', 'diamond', a=5.431)
 d4 = CudaD4('pbe')
 result = d4.compute(atoms, charge=0.0)
 batch = d4.compute_batch([atoms, atoms.repeat((2, 1, 1))], charges=[0.0, 0.0])
+
+atoms.calc = CudaD4Calculator(functional='pbe')
+energy = atoms.get_potential_energy()
 ```
 
 Each result contains `energy` (eV), `forces` (eV/Å), `virial` (eV),
 `stress` (eV/Å³ in Voigt order `xx yy zz yz xz xy`) and EEQ `charges` (e).
 Use full periodicity or a molecule. Stress is NaN for molecules.
+
+Install the `ase` extra to use `CudaD4Calculator`. It accepts the options below
+and uses the sum of `atoms.get_initial_charges()` as the total charge by default.
+Pass `charge=` to override it.
+
+With SevenNet installed, use ASE `SumCalculator` to add the D4 correction:
+
+```python
+from ase.calculators.mixing import SumCalculator
+from sevenn.calculator import SevenNetCalculator
+
+atoms.calc = SumCalculator([
+    SevenNetCalculator(model='7net-0', device='cuda'),
+    CudaD4Calculator(functional='pbe'),
+])
+forces = atoms.get_forces()
+```
 
 | Option | Default | Meaning |
 | --- | --- | --- |

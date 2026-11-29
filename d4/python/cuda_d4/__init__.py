@@ -407,3 +407,40 @@ class CudaD4:
                 }
             )
         return out
+
+
+try:
+    from ase.calculators.calculator import Calculator, all_changes
+
+    class CudaD4Calculator(Calculator):
+        """ASE calculator for CudaD4. Charge defaults to the sum of initial charges."""
+
+        implemented_properties = ['energy', 'free_energy', 'forces', 'stress', 'charges']
+        default_parameters = {'charge': None}
+        discard_results_on_any_change = True
+
+        def __init__(self, functional='pbe', **kwargs):
+            self._engine = None
+            super().__init__(functional=functional, **kwargs)
+
+        def set(self, **kwargs):
+            changed = super().set(**kwargs)
+            if changed.keys() - {'charge'}:
+                self._engine = None
+            return changed
+
+        def calculate(self, atoms=None, properties=None, system_changes=all_changes):
+            super().calculate(atoms, properties, system_changes)
+            if self._engine is None:
+                options = self.parameters.copy()
+                options.pop('charge')
+                self._engine = CudaD4(**options)
+
+            charge = self.parameters.charge
+            if charge is None:
+                charge = self.atoms.get_initial_charges().sum()
+            self.results = self._engine.compute(self.atoms, charge=float(charge))
+            self.results['free_energy'] = self.results['energy']
+
+except ImportError:
+    CudaD4Calculator = None
