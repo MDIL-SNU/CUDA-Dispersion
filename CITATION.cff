@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "If you use CUDA-Dispersion, please cite the version you used."
+message: "Please cite CUDA-Dispersion using the project DOI below."
 title: "CUDA-Dispersion: CUDA-accelerated Grimme D2, D3, and D4 dispersion corrections"
 type: software
 authors:
   - family-names: You
     given-names: Jinmu
-version: "0.2.0"
+date-released: "2026-11-29"
+doi: "10.5281/zenodo.24645997"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/MDIL-SNU/CUDA-Dispersion"
 url: "https://github.com/MDIL-SNU/CUDA-Dispersion"

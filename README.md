@@ -48,14 +48,15 @@ batch = d4.compute_batch([atoms, atoms.repeat((2, 1, 1))])
 
 ## How to cite
 
-If you use CUDA-Dispersion in your work, please cite the version you used.
+If you use CUDA-Dispersion in your work, please cite the
+[project DOI](https://doi.org/10.5281/zenodo.24645997), which covers all releases.
 
 ```bibtex
 @software{you_cuda_disp_2026,
   author  = {You, Jinmu},
   title   = {{CUDA-Dispersion}: {CUDA}-accelerated {Grimme D2, D3, and D4} dispersion corrections},
   year    = {2026},
-  version = {0.2.0},
+  doi     = {10.5281/zenodo.24645997},
   url     = {https://github.com/MDIL-SNU/CUDA-Dispersion}
 }
 ```
