@@ -1,0 +1,4 @@
+include build.sh
+recursive-include d3 *.md *.sh *.cpp *.cu *.cuh *.h *.inc
+recursive-include d4 *.md *.sh *.cpp *.cu *.cuh *.h *.inc
+global-exclude *.so *.pyc build_ptxas*.log

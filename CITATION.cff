@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use CUDA-Dispersion, please cite the version you used."
+title: "CUDA-Dispersion: CUDA-accelerated Grimme D2, D3, and D4 dispersion corrections"
+type: software
+authors:
+  - family-names: You
+    given-names: Jinmu
+version: "0.2.0"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/MDIL-SNU/CUDA-Dispersion"
+url: "https://github.com/MDIL-SNU/CUDA-Dispersion"
+abstract: "CUDA implementations of Grimme D2, D3, and D4 dispersion corrections for molecules and periodic materials, with single-GPU, batched, and multi-GPU execution."

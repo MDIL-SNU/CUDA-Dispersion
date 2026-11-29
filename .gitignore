@@ -1,0 +1,7 @@
+*.so
+*.o
+__pycache__/
+build_ptxas*.log
+*.egg-info/
+build/
+dist/

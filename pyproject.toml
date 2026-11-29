@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cuda-dispersion"
+version = "0.2.0"
+description = "CUDA-accelerated Grimme D2, D3, and D4 dispersion for single-GPU, batched, and multi-GPU simulations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = ["numpy"]
+
+[project.urls]
+Repository = "https://github.com/MDIL-SNU/CUDA-Dispersion"
+Issues = "https://github.com/MDIL-SNU/CUDA-Dispersion/issues"
+
+[project.optional-dependencies]
+ase = ["ase"]
+mpi = ["mpi4py"]
+torch = ["torch", "ninja"]
+
+[tool.setuptools]
+include-package-data = false
+package-dir = {cuda_d3 = "d3/python/cuda_d3", cuda_d4 = "d4/python/cuda_d4"}
+packages = ["cuda_d3", "cuda_d4"]
+
+[tool.setuptools.package-data]
+cuda_d3 = ["libcudad3.so", "_torch_ops.cpp"]
+cuda_d4 = ["libcudad4.so", "_torch_ops.cpp"]
