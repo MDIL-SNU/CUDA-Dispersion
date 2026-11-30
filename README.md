@@ -1,8 +1,20 @@
 # CUDA-Dispersion
 
+**Optimized CUDA kernels for high-throughput dispersion and multi-GPU MD.**
+
 Grimme D2, D3, and D4 dispersion corrections for molecules and periodic systems
-on NVIDIA GPUs. Run one structure on one GPU, batch independent structures,
-or split one calculation across GPUs with MPI.
+on NVIDIA GPUs. Evaluate individual structures, batch independent structures,
+or distribute one calculation across GPU ranks with MPI. D3 and D4 include
+optimized batch paths.
+
+## Benchmarks
+
+![CUDA-D3 and CUDA-D4 throughput on GB10 and 1-to-2 GPU scaling with SevenNet-Omni on RTX PRO 6000](assets/CUDA-D.png)
+
+On NVIDIA GB10, CUDA-D3 and CUDA-D4 reached **42,643** and **533 structures/s**,
+respectively, for batches of 128 LPSC structures with 52 atoms each. For a
+46,656-atom diamond silicon simulation with SevenNet-Omni, scaling from one to
+two RTX PRO 6000 GPUs gave **1.70×** speedup with D3 and **1.63×** with D4.
 
 ## Requirements
 
